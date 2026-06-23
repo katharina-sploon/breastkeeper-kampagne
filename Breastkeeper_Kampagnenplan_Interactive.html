@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breastkeeper Institut — Kampagnenplan Sept. 2026</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#F6EFE7;color:#1a0a0f}
+#pw-screen{position:fixed;inset:0;background:#390D1C;z-index:9999;display:flex;align-items:center;justify-content:center}
+#pw-box{width:100%;max-width:360px;padding:40px 36px;background:rgba(255,255,255,0.04);border:1px solid rgba(208,198,104,0.18);border-radius:12px;text-align:center}
+#pw-eye{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#D0C668;margin-bottom:20px}
+#pw-title{font-size:22px;font-weight:500;color:#F6EFE7;margin-bottom:6px;line-height:1.2}
+#pw-sub{font-size:12px;color:rgba(246,239,231,0.4);margin-bottom:28px}
+#pw-input{width:100%;padding:12px 16px;background:rgba(246,239,231,0.06);border:1px solid rgba(208,198,104,0.25);border-radius:8px;font-size:14px;color:#F6EFE7;outline:none;text-align:center;letter-spacing:1px;margin-bottom:12px;font-family:inherit}
+#pw-input::placeholder{color:rgba(246,239,231,0.25);letter-spacing:0}
+#pw-input:focus{border-color:rgba(208,198,104,0.6)}
+#pw-btn{width:100%;padding:12px;background:#D0C668;border:none;border-radius:8px;font-size:13px;font-weight:700;color:#390D1C;cursor:pointer;transition:opacity .15s}
+#pw-btn:hover{opacity:.88}
+#pw-err{font-size:11px;color:#e88888;margin-top:10px;min-height:16px}
+.top-bar{background:#390D1C;padding:14px 28px;display:flex;align-items:center;justify-content:space-between}
+.top-brand{font-size:11px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#D0C668}
+.top-right{font-size:11px;color:rgba(246,239,231,0.4)}
+.hero{background:#390D1C;padding:32px 28px 26px}
+.hero-eye{font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#D0C668;margin-bottom:10px}
+.hero-title{font-size:32px;font-weight:500;color:#F6EFE7;line-height:1.1;margin-bottom:7px}
+.hero-sub{font-size:13px;color:rgba(246,239,231,0.5);line-height:1.5}
+.kpi-strip{background:#2a0915;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid rgba(208,198,104,0.18)}
+.kpi{padding:16px 10px;text-align:center;border-right:1px solid rgba(208,198,104,0.1)}
+.kpi:last-child{border-right:none}
+.kn{font-size:20px;font-weight:600;color:#D0C668;line-height:1}
+.kl{font-size:10px;color:rgba(246,239,231,0.5);margin-top:4px;line-height:1.3}
+.ks{font-size:9px;color:rgba(246,239,231,0.28);margin-top:2px}
+.tabs{background:#F6EFE7;display:flex;border-bottom:2px solid #e2d8ce;padding:0 20px;overflow-x:auto}
+.tab{font-size:12px;font-weight:500;padding:12px 16px;border:none;background:none;cursor:pointer;color:#7a5566;border-bottom:2.5px solid transparent;margin-bottom:-2px;white-space:nowrap;transition:all .12s}
+.tab.on{color:#390D1C;border-bottom-color:#390D1C;font-weight:700}
+.tab:hover:not(.on){color:#390D1C;border-bottom-color:rgba(57,13,28,.2)}
+.panel{display:none;padding:24px 28px;background:#F6EFE7}.panel.on{display:block}
+.sec-lbl{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#D0C668;margin-bottom:14px;padding-bottom:7px;border-bottom:1.5px solid #D0C668}
+.phase{margin-bottom:16px}
+.ph-hd{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.ph-bar{width:4px;height:38px;border-radius:2px;flex-shrink:0}
+.ph-name{font-size:13px;font-weight:700;color:#390D1C}
+.ph-date{font-size:11px;color:#7a5566;margin-top:2px}
+.items{display:flex;flex-direction:column;gap:4px;margin-left:14px}
+.item{display:flex;align-items:flex-start;gap:8px;background:#fff;border:1px solid #e2d8ce;border-radius:7px;padding:8px 12px}
+.itxt{flex:1;font-size:12px;color:#4a2233;line-height:1.45}
+.chip{font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 8px;border-radius:20px;flex-shrink:0;margin-top:1px;white-space:nowrap}
+/* email */
+.email-list{display:flex;flex-direction:column;gap:9px}
+.ec{background:#fff;border:1px solid #e2d8ce;border-radius:10px;padding:14px 16px;border-left:5px solid #390D1C}
+.et{display:flex;align-items:center;margin-bottom:7px}
+.en{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#7a5566}
+.ed{font-size:11px;color:#7a5566;margin-left:auto}
+.etitle{font-size:13px;font-weight:700;color:#390D1C;margin-bottom:5px;line-height:1.3}
+.edesc{font-size:12px;color:#4a2233;line-height:1.55}
+.etag{display:inline-block;margin-top:7px;font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:3px 9px;border-radius:20px}
+/* organic */
+.org-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.oc{background:#fff;border:1px solid #e2d8ce;border-radius:10px;padding:14px 15px;border-top:3px solid #390D1C}
+.ot{font-size:13px;font-weight:700;color:#390D1C;margin-bottom:3px}
+.of{font-size:10px;font-weight:600;color:#D0C668;text-transform:uppercase;letter-spacing:.8px;margin-bottom:8px}
+.ol{list-style:none;display:flex;flex-direction:column;gap:3px}
+.ol li{font-size:11.5px;color:#4a2233;display:flex;gap:5px;line-height:1.4}
+.ol li::before{content:"—";color:#D0C668;flex-shrink:0;font-weight:700}
+.diff{background:#390D1C;border-radius:10px;padding:14px 16px;margin-top:10px}
+.diff p{font-size:12px;color:rgba(246,239,231,0.78);line-height:1.6}
+.diff strong{color:#D0C668}
+/* lead magnet */
+.lm-flow{display:flex;margin-bottom:20px;background:#fff;border:1px solid #e2d8ce;border-radius:10px;overflow:hidden}
+.fs{flex:1;padding:14px 8px;text-align:center;border-right:1px solid #e2d8ce}
+.fs:last-child{border-right:none}
+.fn{font-size:18px;font-weight:700;color:#390D1C;line-height:1}
+.fl{font-size:11px;color:#7a5566;margin-top:4px;line-height:1.3}
+.fa{display:flex;align-items:center;padding:0 2px;background:#F6EFE7;color:#D0C668;font-size:18px;font-weight:700;flex-shrink:0}
+.lm-desc{background:#fff;border:1px solid #e2d8ce;border-radius:10px;padding:16px;margin-bottom:20px;border-left:4px solid #D0C668}
+.lm-desc h3{font-size:12px;font-weight:700;color:#390D1C;margin-bottom:6px;letter-spacing:.3px}
+.lm-desc p{font-size:12px;color:#4a2233;line-height:1.55}
+.lm-desc .highlight{background:#f7f5dc;border-radius:6px;padding:8px 11px;margin-top:8px;font-size:11.5px;color:#6b6010;line-height:1.5}
+.pl-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.plc{background:#fff;border:1px solid #e2d8ce;border-radius:9px;padding:13px 15px;border-left:3px solid #D0C668}
+.plh{font-size:11.5px;font-weight:700;color:#390D1C;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.plh .dot{width:7px;height:7px;border-radius:50%;background:#D0C668;flex-shrink:0}
+.plt{font-size:11px;color:#4a2233;line-height:1.5}
+.plt em{font-style:normal;color:#390D1C;font-weight:600}
+/* referral */
+.ref-g{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:18px}
+.rg{background:#fff;border:1px solid #e2d8ce;border-radius:10px;padding:14px 15px}
+.rg-h{font-size:13px;font-weight:700;margin-bottom:5px}
+.rg-t{font-size:12px;color:#4a2233;line-height:1.5}
+.rs-list{display:flex;flex-direction:column;gap:6px}
+.rs{display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #e2d8ce;border-radius:8px;padding:12px 14px}
+.rsn{width:26px;height:26px;border-radius:50%;background:#390D1C;color:#D0C668;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.rst{font-size:12px;font-weight:700;color:#390D1C;margin-bottom:2px}
+.rsd{font-size:11px;color:#4a2233;line-height:1.45}
+.info-box{background:#eef0fd;border:1px solid #BFC9F7;border-radius:8px;padding:11px 14px;margin-top:8px;font-size:12px;color:#3a4a8a;line-height:1.5}
+.warn{background:#fdf5e6;border:1px solid #e8c570;border-radius:8px;padding:11px 14px;font-size:12px;color:#854F0B;line-height:1.5}
+/* pricing */
+.pricing-wrap{display:flex;flex-direction:column;gap:16px}
+.price-main{background:#390D1C;border-radius:12px;padding:24px 24px 20px}
+.pm-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#D0C668;margin-bottom:8px}
+.pm-title{font-size:20px;font-weight:700;color:#F6EFE7;margin-bottom:4px}
+.pm-sub{font-size:12px;color:rgba(246,239,231,0.5);margin-bottom:16px}
+.pm-price-row{display:flex;align-items:baseline;gap:6px;margin-bottom:4px}
+.pm-price{font-size:32px;font-weight:700;color:#D0C668;line-height:1}
+.pm-per{font-size:13px;color:rgba(246,239,231,0.5)}
+.pm-total{font-size:12px;color:rgba(246,239,231,0.4);margin-bottom:16px}
+.pm-includes{display:flex;flex-direction:column;gap:5px}
+.pm-item{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:rgba(246,239,231,0.75);line-height:1.4}
+.pm-item::before{content:"✓";color:#D0C668;font-weight:700;flex-shrink:0}
+.addon-box{background:#fff;border:2px dashed #D0C668;border-radius:12px;padding:20px 24px}
+.addon-label{display:inline-block;background:#D0C668;color:#390D1C;font-size:9px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-bottom:12px}
+.addon-title{font-size:16px;font-weight:700;color:#390D1C;margin-bottom:3px}
+.addon-sub{font-size:12px;color:#7a5566;margin-bottom:16px}
+.addon-prices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.ap{background:#F6EFE7;border-radius:8px;padding:12px 14px;border:1px solid #e2d8ce}
+.ap-lbl{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#7a5566;margin-bottom:4px}
+.ap-price{font-size:20px;font-weight:700;color:#390D1C;line-height:1;margin-bottom:2px}
+.ap-desc{font-size:10px;color:#7a5566;line-height:1.3}
+.addon-items{display:flex;flex-direction:column;gap:4px}
+.addon-item{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#4a2233;line-height:1.4}
+.addon-item::before{content:"→";color:#D0C668;font-weight:700;flex-shrink:0}
+.addon-note{background:#fdf5e6;border:1px solid #e8c570;border-radius:7px;padding:9px 12px;margin-top:12px;font-size:11px;color:#854F0B;line-height:1.45}
+.total-row{background:#2a0915;border-radius:10px;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.tr-lbl{font-size:12px;color:rgba(246,239,231,0.6)}
+.tr-val{font-size:20px;font-weight:700;color:#D0C668}
+</style>
+</head>
+<body>
+
+<div id="pw-screen">
+  <div id="pw-box">
+    <div id="pw-eye">Breastkeeper Institut</div>
+    <div id="pw-title">Kampagnenplan<br>Kohorte September 2026</div>
+    <div id="pw-sub">Dieses Dokument ist vertraulich.<br>Bitte Passwort eingeben.</div>
+    <input id="pw-input" type="password" placeholder="Passwort" onkeydown="if(event.key==='Enter')checkPw()" autofocus>
+    <button id="pw-btn" onclick="checkPw()">Zugang bestätigen</button>
+    <div id="pw-err"></div>
+  </div>
+</div>
+<div class="top-bar">
+  <span class="top-brand">Breastkeeper Institut</span>
+  <span class="top-right">Kampagnenplan · Kohorte September 2026 · Vertraulich</span>
+</div>
+
+<div class="hero">
+  <div class="hero-eye">Kohorte September 2026</div>
+  <div class="hero-title">Marketingkampagne<br>01. Juli – 10. September</div>
+  <div class="hero-sub">Ziel: 100 Anmeldungen &nbsp;·&nbsp; Kampagnenzeitraum: 10 Wochen &nbsp;·&nbsp; Anmeldeschluss 10.09.</div>
+</div>
+
+<div class="kpi-strip">
+  <div class="kpi"><div class="kn">100</div><div class="kl">Ziel Anmeldungen</div><div class="ks">Neue Kohorte Sept.</div></div>
+  <div class="kpi"><div class="kn">4.000 €</div><div class="kl">Organic Betreuung</div><div class="ks">/ Monat</div></div>
+  <div class="kpi"><div class="kn">Referral</div><div class="kl">Programm</div><div class="ks">5% Provision + Goodie</div></div>
+  <div class="kpi"><div class="kn">8 Mails</div><div class="kl">E-Mail-Sequenz</div><div class="ks">Juli – September</div></div>
+  <div class="kpi"><div class="kn">10.09.</div><div class="kl">Anmeldeschluss</div><div class="ks">Hard Deadline</div></div>
+</div>
+
+<div class="tabs">
+  <button class="tab on" onclick="sw(0)">Zeitplan</button>
+  <button class="tab" onclick="sw(1)">E-Mails</button>
+  <button class="tab" onclick="sw(2)">Organic</button>
+  <button class="tab" onclick="sw(3)">Lead Magnet</button>
+  <button class="tab" onclick="sw(4)">Referral</button>
+  <button class="tab" onclick="sw(5)">Preise</button>
+</div>
+
+<!-- ZEITPLAN -->
+<div class="panel on">
+  <div class="sec-lbl">Zeitplan & Phasen</div>
+  <div class="phase">
+    <div class="ph-hd"><div class="ph-bar" style="background:#D0C668"></div><div><div class="ph-name">Phase 1 — Launch & Lead-Sammlung</div><div class="ph-date">01.07. – 14.07.</div></div></div>
+    <div class="items">
+      <div class="item"><div class="itxt">Kickoff-Post: Ankündigung neue Kohorte — Collab-Post Breastkeeper-Account + Nathalies Profil</div><span class="chip" style="background:#f7f5dc;color:#8a7020">Instagram</span></div>
+      <div class="item"><div class="itxt">"DM BREASTKEEPER" Lead Magnet starten — auf beiden Accounts, ManyChat einrichten, E-Mail-Opt-in + Modul-Einblick</div><span class="chip" style="background:#f7f5dc;color:#8a7020">Lead Magnet</span></div>
+      <div class="item"><div class="itxt">E-Mail 1: Anmeldestart + Startdatum der neuen Kohorte</div><span class="chip" style="background:#f2e8ec;color:#5C1A2E">E-Mail</span></div>
+      <div class="item"><div class="itxt">Referral-Programm: Community informieren, Eintragungsliste öffnen, Codes + Goodies kommunizieren</div><span class="chip" style="background:#eef0fd;color:#4a5aab">Community</span></div>
+      <div class="item"><div class="itxt">Follower-to-Follower: Mütter die sich selbstständig machen wollen, Female Entrepreneurs</div><span class="chip" style="background:#f7f5dc;color:#8a7020">Organic</span></div>
+    </div>
+  </div>
+  <div class="phase">
+    <div class="ph-hd"><div class="ph-bar" style="background:#BFC9F7"></div><div><div class="ph-name">Phase 2 — Reichweite & Vertrauen aufbauen</div><div class="ph-date">15.07. – 31.07.</div></div></div>
+    <div class="items">
+      <div class="item"><div class="itxt">Story Q&A Switch #1 (1 Creator): Nathalie beantwortet ihre Frage, sie antwortet bei Nathalie im Montagsformat</div><span class="chip" style="background:#eef0fd;color:#4a5aab">Collab</span></div>
+      <div class="item"><div class="itxt">Testimonial-Reel: Ausgebildete Breastkeeperin — authentisch, ungeskriptet, 60–90 Sek.</div><span class="chip" style="background:#f7f5dc;color:#8a7020">Organic</span></div>
+      <div class="item"><div class="itxt">Story Takeover #1: Absolventin übernimmt Breastkeeper-Account, beantwortet Ausbildungsfragen</div><span class="chip" style="background:#f7f5dc;color:#8a7020">Organic</span></div>
+      <div class="item"><div class="itxt">E-Mail 2: Einladung Live Q&A #1 (ca. 27.07. verschicken)</div><span class="chip" style="background:#f2e8ec;color:#5C1A2E">E-Mail</span></div>
+    </div>
+  </div>
+  <div class="phase">
+    <div class="ph-hd"><div class="ph-bar" style="background:#390D1C"></div><div><div class="ph-name">Phase 3 — Live Q&A #1 + Podcast #1</div><div class="ph-date">01.08. – 24.08.</div></div></div>
+    <div class="items">
+      <div class="item"><div class="itxt">Live Q&A #1 auf Nathalies Account (01.08.): Allgemein zur Ausbildung — für wen, was, wie. Comment BREASTKEEPER für Modul-Einblick.</div><span class="chip" style="background:#f2e8ec;color:#5C1A2E">Live</span></div>
+      <div class="item"><div class="itxt">E-Mail 3: Testimonial-Video — Erfahrungsbericht einer Absolventin</div><span class="chip" style="background:#f2e8ec;color:#5C1A2E">E-Mail</span></div>
+      <div class="item"><div class="itxt">E-Mail 4: Lead Magnet Goodie — Early Access Modul-Einblick für Unentschlossene</div><span class="chip" style="background:#f2e8ec;color:#5C1A2E">E-Mail</span></div>
+      <div class="item"><div class="itxt">Podcast #1: Gastauftritt — Snippets direkt auf Instagram teilen</div><span class="chip" style="background:#eef0fd;color:#4a5aab">Podcast</span></div>
+      <div class="item"><div class="itxt">Story Q&A Switch #2 + #3 (2 Creator): Gegenseitiges Beantworten im Montagsformat</div><span class="chip" style="background:#eef0fd;color:#4a5aab">Collab</span></div>
+      <div class="item"><div class="itxt">Testimonial-Reel #2 (alle 3 Wochen): Andere Ausgangsposition — Quereinsteigerin oder Mutter</div><span class="chip" style="background:#f7f5dc;color:#8a7020">Organic</span></div>
+    </div>
+  </div>
+  <div class="phase">
+    <div class="ph-hd"><div class="ph-bar" style="background:#a09a3a"></div><div><div class="ph-name">Phase 4 — Finales Q&A + Podcast #2 + Deadline</div><div class="ph-date">25.08. – 10.09.</div></div></div>
+    <div class="items">
+      <div class="item"><div class="itxt">E-Mail 5: Genauere Kursbeschreibung + persönliche Geschichte von Nathalie</div><span class="chip" style="background:#f2e8ec;color:#5C1A2E">E-Mail</span></div>
+      <div class="item"><div class="itxt">E-Mail 6: Einladung Live Q&A #2 (ca. 01.09. verschicken)</div><span class="chip" style="background:#f2e8ec;color:#5C1A2E">E-Mail</span></div>
+      <div class="item"><div class="itxt">Live Q&A #2 auf Nathalies Account (05.09.): Letzte Bedenken — Kosten, Zeit, Quereinstieg?</div><span class="chip" style="background:#f2e8ec;color:#5C1A2E">Live</span></div>
+      <div class="item"><div class="itxt">Podcast #2: Gastauftritt — andere Community erschliessen, Snippets auf Instagram teilen</div><span class="chip" style="background:#eef0fd;color:#4a5aab">Podcast</span></div>
+      <div class="item"><div class="itxt">Story Q&A Switch #4 (1 Creator): Letzter Switch kurz vor Deadline</div><span class="chip" style="background:#eef0fd;color:#4a5aab">Collab</span></div>
+      <div class="item"><div class="itxt">E-Mail 7: Reminder — nur noch wenige Plätze frei</div><span class="chip" style="background:#f2e8ec;color:#5C1A2E">E-Mail</span></div>
+      <div class="item"><div class="itxt">Countdown-Stories täglich ab 08.09.: "Noch X Tage / X Plätze"</div><span class="chip" style="background:#f7f5dc;color:#8a7020">Instagram</span></div>
+      <div class="item"><div class="itxt">E-Mail 8 (09.09.): Finaler Aufruf — Anmeldeschluss morgen</div><span class="chip" style="background:#f2e8ec;color:#5C1A2E">E-Mail</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- E-MAILS -->
+<div class="panel">
+  <div class="sec-lbl">E-Mail-Sequenz — 8 Mails</div>
+  <div class="email-list">
+    <div class="ec" style="border-left-color:#D0C668">
+      <div class="et"><span class="en">Mail 01</span><span class="ed">~01.07.</span></div>
+      <div class="etitle">Anmeldestart + Startdatum der neuen Kohorte</div>
+      <div class="edesc">Die neue Kohorte startet im September — wann genau, was sie erwartet, wie die Anmeldung läuft. Klarheit schaffen, Neugier wecken. CTA: Jetzt informieren / Website besuchen.</div>
+      <span class="etag" style="background:#f7f5dc;color:#a09a3a">Awareness</span>
+    </div>
+    <div class="ec" style="border-left-color:#390D1C">
+      <div class="et"><span class="en">Mail 02</span><span class="ed">~27.07.</span></div>
+      <div class="etitle">Einladung zum ersten Live Q&A (01.08.)</div>
+      <div class="edesc">Was wird besprochen, wer ist dabei, Fragen vorab einreichen. CTA: Reminder setzen / zur Session anmelden.</div>
+      <span class="etag" style="background:#f2e8ec;color:#5C1A2E">Engagement</span>
+    </div>
+    <div class="ec" style="border-left-color:#BFC9F7">
+      <div class="et"><span class="en">Mail 03</span><span class="ed">~08.08.</span></div>
+      <div class="etitle">Testimonial-Video: "Was die Ausbildung mit mir gemacht hat"</div>
+      <div class="edesc">Ehrlicher Erfahrungsbericht einer Absolventin — was hat sich verändert, was war schwierig, würde sie es wieder tun? CTA: Jetzt bewerben.</div>
+      <span class="etag" style="background:#eef0fd;color:#4a5aab">Vertrauen</span>
+    </div>
+    <div class="ec" style="border-left-color:#D0C668">
+      <div class="et"><span class="en">Mail 04</span><span class="ed">~14.08.</span></div>
+      <div class="etitle">Lead Magnet Goodie: Du bist dir unsicher? Hol dir jetzt Early Access ins erste Modul</div>
+      <div class="edesc">Für alle Unentschlossenen: Exklusiver Einblick in das erste Modul — kostenlos, unverbindlich. So kannst du sehen, ob es dir gefällt, bevor du dich anmeldest. CTA: Jetzt Early Access sichern.<br><br><em style="font-size:11px;color:#7a5566">Intern: Wer diesen Zugang abruft, ist hochrelevanter Lead → gezielt retargeten.</em></div>
+      <span class="etag" style="background:#f7f5dc;color:#a09a3a">Lead Aktivierung</span>
+    </div>
+    <div class="ec" style="border-left-color:#5C1A2E">
+      <div class="et"><span class="en">Mail 05</span><span class="ed">~25.08.</span></div>
+      <div class="etitle">Was dich wirklich erwartet — Kursinhalte & Nathalies Geschichte</div>
+      <div class="edesc">Konkrete Beschreibung der 3 Ausbildungssäulen und Module. Dazu: Nathalies persönliche Geschichte — warum sie das Institut gegründet hat, was sie selbst erlebt hat. Authentizität schafft Vertrauen. CTA: Jetzt bewerben.</div>
+      <span class="etag" style="background:#f2e8ec;color:#5C1A2E">Vertiefung</span>
+    </div>
+    <div class="ec" style="border-left-color:#a09a3a">
+      <div class="et"><span class="en">Mail 06</span><span class="ed">~01.09.</span></div>
+      <div class="etitle">Einladung zum zweiten Live Q&A (05.09.)</div>
+      <div class="edesc">Letzte Chance, alle offenen Fragen live zu klären. Für alle die noch zögern — Kosten, Zeitaufwand, Quereinstieg möglich? Erste Plätze bereits vergeben. CTA: Zur Session anmelden.</div>
+      <span class="etag" style="background:#fdf0ea;color:#993C1D">Dringlichkeit</span>
+    </div>
+    <div class="ec" style="border-left-color:#7a1a2e">
+      <div class="et"><span class="en">Mail 07</span><span class="ed">~10.09.</span></div>
+      <div class="etitle">Reminder: Nur noch wenige Plätze frei</div>
+      <div class="edesc">Kurze, direkte Mail. Echte Knappheit kommunizieren — wie viele Plätze noch offen sind. Kein langer Text, nur eine klare Botschaft und ein starker CTA. CTA: Jetzt anmelden — solange noch möglich.</div>
+      <span class="etag" style="background:#fdebeb;color:#A32D2D">Knappheit</span>
+    </div>
+    <div class="ec" style="border-left-color:#390D1C">
+      <div class="et"><span class="en">Mail 08</span><span class="ed">09.09.</span></div>
+      <div class="etitle">Finaler Aufruf — Anmeldeschluss morgen</div>
+      <div class="edesc">Die kürzeste und direkteste Mail der gesamten Sequenz. "Morgen um Mitternacht schließt die Anmeldung. Das ist deine letzte Chance." Kein Schnörkel, kein langer Text. CTA: Jetzt anmelden.</div>
+      <span class="etag" style="background:#fdebeb;color:#A32D2D">Letzter Aufruf</span>
+    </div>
+  </div>
+</div>
+
+<!-- ORGANIC -->
+<div class="panel">
+  <div class="sec-lbl">Organic Social — Formate & Frequenz</div>
+  <div class="org-grid">
+    <div class="oc" style="border-top-color:#D0C668"><div class="ot">Erklärcontent</div><div class="of">2× pro Woche</div><ul class="ol"><li>"Was macht eine Breastkeeperin?" — Carousels & Reels</li><li>Themen: Stillabbruch, Schuldgefühle, Trauma aus Beraterinnen-Perspektive</li><li>Abgrenzung: Warum klassische Stillberatung nicht reicht</li><li>Ziel: Saves & Shares → algorithmischer Reach zu neuen Zielgruppen</li></ul></div>
+    <div class="oc" style="border-top-color:#390D1C"><div class="ot">Ausbildungs-Story</div><div class="of">1× pro Woche</div><ul class="ol"><li>Einblick in Module und Lernalltag</li><li>Nathalie erklärt ein Konzept in 60 Sek.</li><li>Polls & Fragen: "Wusstest du, dass...?"</li><li>Link zur Anmeldeseite immer eingebaut</li></ul></div>
+    <div class="oc" style="border-top-color:#BFC9F7"><div class="ot">Testimonial-Reel</div><div class="of">1× alle 3 Wochen</div><ul class="ol"><li>Ausgebildete Breastkeeperin, ungeskriptet (60–90 Sek.)</li><li>Was hat dich überrascht? Was war schwieriger als erwartet?</li><li>Verschiedene Profile: Hebamme, Quereinsteigerin, Mutter</li><li>Ziel: Identifikation für verschiedene Ausgangssituationen</li></ul></div>
+    <div class="oc" style="border-top-color:#a09a3a"><div class="ot">Story Takeover (Absolventin)</div><div class="of">1× alle 2 Wochen</div><ul class="ol"><li>Absolventin übernimmt Breastkeeper-Account für 24–48h</li><li>Eigener Content, beantwortet Ausbildungsfragen der Community</li><li>Glaubwürdiger als Statements von Nathalie selbst</li><li>Best-of danach als Story-Highlight speichern</li></ul></div>
+    <div class="oc" style="border-top-color:#5C1A2E"><div class="ot">Story Q&A Switch + Influencer-Format</div><div class="of">Phase 2: 1 · Phase 3: 2 · Phase 4: 1</div><ul class="ol"><li>Nathalies Montagsformat: Creator beantwortet eine Frage, gegenseitige Markierung</li><li>4 Creator gesamt — komplementäre Communities, kein Wettbewerb</li><li>Partner: Selbstständige Mütter, Female Business, Women's Health</li><li>Neue Reichweite ohne Werbebudget</li></ul></div>
+    <div class="oc" style="border-top-color:#8a7020"><div class="ot">Follower-to-Follower</div><div class="of">Laufend, strukturiert</div><ul class="ol"><li>Mütter die sich selbstständig machen wollen</li><li>Female Entrepreneurs, Work-Life-Balance, Side Hustle Mamas</li><li>Aktiv kommentieren & liken — nicht nur folgen</li><li>#selbstständigmitmind #mamameetsbusiness</li></ul></div>
+  </div>
+  <div class="diff"><p><strong>Differenzierung:</strong> Perspektivwechsel von der Mutter zur Fachperson. Nicht "Stillen ist toll" — sondern "So sieht der Alltag einer Breastkeeperin aus." Dieser Shift zieht neue Follower die selbst Beraterinnen werden wollen.</p></div>
+</div>
+
+<!-- LEAD MAGNET -->
+<div class="panel">
+  <div class="sec-lbl">Lead Magnet — Mechanic, Funnel & alle Platzierungen</div>
+
+  <div class="lm-desc">
+    <h3>Was ist der Lead Magnet?</h3>
+    <p>Kostenloser Early Access zu Teilen des ersten Ausbildungsmoduls. Ziel: Interessierte können unverbindlich reinschnuppern — und wer zugreift, zeigt damit echtes Interesse und wird gezielt weiter bespielt.</p>
+    <div class="highlight">Intern: Alle die den Lead Magneten abrufen = hochrelevante Leads. Diese können separat segmentiert und gezielt retargetet werden (E-Mail, Ads, direkte Ansprache).</div>
+  </div>
+
+  <div class="lm-flow">
+    <div class="fs"><div class="fn">1</div><div class="fl">Trigger<br>(DM, Comment, Link)</div></div>
+    <div class="fa">›</div>
+    <div class="fs"><div class="fn">2</div><div class="fl">Auto-Antwort<br>via ManyChat</div></div>
+    <div class="fa">›</div>
+    <div class="fs"><div class="fn">3</div><div class="fl">E-Mail<br>eintragen</div></div>
+    <div class="fa">›</div>
+    <div class="fs"><div class="fn">4</div><div class="fl">Early Access<br>Modul-Einblick</div></div>
+    <div class="fa">›</div>
+    <div class="fs"><div class="fn">5</div><div class="fl">E-Mail-<br>Sequenz</div></div>
+  </div>
+
+  <div class="sec-lbl" style="margin-top:4px">Alle Platzierungen</div>
+  <div class="pl-grid">
+    <div class="plc">
+      <div class="plh"><div class="dot"></div>Banner auf der Website</div>
+      <div class="plt">Prominenter Opt-in-Banner in der "Nächste Kohorte"-Sektion. <em>CTA: "Noch unsicher? Hol dir jetzt gratis Einblick ins erste Modul."</em></div>
+    </div>
+    <div class="plc">
+      <div class="plh"><div class="dot"></div>Stories auf Nathalies Account</div>
+      <div class="plt">"DM mir das Wort BREASTKEEPER" — ManyChat antwortet automatisch mit Link zur Opt-in-Seite.</div>
+    </div>
+    <div class="plc">
+      <div class="plh"><div class="dot"></div>Stories auf Breastkeeper Account</div>
+      <div class="plt">Gleiche Mechanic wie Nathalies Account — beide Accounts spielen dieselbe Botschaft aus, alle Leads landen in einer Liste.</div>
+    </div>
+    <div class="plc">
+      <div class="plh"><div class="dot"></div>Referral-Mechanic</div>
+      <div class="plt"><em>"Wenn ihr meinen Code verwendet, bekommt ihr jetzt schon frühzeitig Zugang zum ersten Modul — plus ein Breastkeeper T-Shirt."</em> Lead Magnet als Bonus für Referral-Buchungen kommunizieren.</div>
+    </div>
+    <div class="plc">
+      <div class="plh"><div class="dot"></div>Live Q&A Sessions</div>
+      <div class="plt">Am Ende beider Live-Sessions: <em>"Schreib BREASTKEEPER in die Kommentare — und ich schick dir direkt per DM deinen Einblick ins erste Modul."</em> ManyChat erfasst auch Kommentare.</div>
+    </div>
+    <div class="plc">
+      <div class="plh"><div class="dot"></div>E-Mail-Sequenz (Mail 4)</div>
+      <div class="plt">Dedizierte Mail für Unentschlossene: "Du bist dir noch nicht sicher? Schau einfach rein — kostenlos, unverbindlich." Direkter Link zur Opt-in-Seite.</div>
+    </div>
+  </div>
+</div>
+
+<!-- REFERRAL -->
+<div class="panel">
+  <div class="sec-lbl">Referral-Programm</div>
+  <div class="ref-g">
+    <div class="rg" style="border-top:3px solid #390D1C"><div class="rg-h" style="color:#390D1C">Goodie für die Empfehlerin</div><div class="rg-t">5% des Kurspreises als Provision — ausgezahlt nach Ablauf der Stornofrist. Klare Kommunikation: wann, wie, wie viel.</div></div>
+    <div class="rg" style="border-top:3px solid #D0C668"><div class="rg-h" style="color:#a09a3a">Goodie für die Anmeldende</div><div class="rg-t">Breastkeeper T-Shirt oder Welcome-Package (T-Shirt + Notizbuch + Sticker) + Early Access zum ersten Modul. Kein Rabatt — wertet den Kurs nicht ab.</div></div>
+  </div>
+  <div class="sec-lbl">Ablauf</div>
+  <div class="rs-list">
+    <div class="rs"><div class="rsn">1</div><div><div class="rst">Community informieren & Liste öffnen</div><div class="rsd">WhatsApp/Signal-Gruppen: Programm vorstellen, Eintragungsliste öffnen (Typeform / Google Form). Interessierte tragen sich ein.</div></div></div>
+    <div class="rs"><div class="rsn">2</div><div><div class="rst">Persönlichen Code erstellen & zusenden</div><div class="rsd">Code = Name (z.B. SARAH-BK). Im Checkout-System anlegen (0% Rabatt, nur Tracking). Per DM oder E-Mail zusenden.</div></div></div>
+    <div class="rs"><div class="rsn">3</div><div><div class="rst">Code in Stories, Reels & Bio teilen</div><div class="rsd">"Benutze meinen Code SARAH-BK bei der Anmeldung — du bekommst Early Access zum ersten Modul und ein Breastkeeper T-Shirt."</div></div></div>
+    <div class="rs"><div class="rsn">4</div><div><div class="rst">Buchung mit Code → Provision + Goodie-Versand</div><div class="rsd">Tracking über Code. Neue Teilnehmerin erhält Welcome-Goodie + Modul-Zugang. Provision nach Ablauf der Stornofrist.</div></div></div>
+  </div>
+  <div class="info-box" style="margin-top:10px"><strong>Tipp:</strong> Der Lead Magnet (Early Access) ist hier ein zusätzlicher Conversion-Treiber — Referral-Codes werden attraktiver, weil der Mehrwert für die Anmeldende sofort spürbar ist, noch vor Kursstart.</div>
+</div>
+
+<!-- PREISE -->
+<div class="panel">
+  <div class="sec-lbl">Kampagnenbudget & Leistungen</div>
+  <div class="pricing-wrap">
+
+    <div class="price-main">
+      <div class="pm-label">Kernpaket — Inklusive</div>
+      <div class="pm-title">Vollständige Kampagnenbetreuung</div>
+      <div class="pm-sub">Organic Social, E-Mail-Sequenz, Lead Magnet, Referral-Programm, Strategie</div>
+      <div class="pm-price-row"><div class="pm-price">4.000 €</div><div class="pm-per">/ Monat</div></div>
+      <div class="pm-total">Juli + August = 8.000 € &nbsp;·&nbsp; Laufzeit 01.07. – 10.09. = 9.500 € gesamt</div>
+      <div class="pm-includes">
+        <div class="pm-item">Organic Social Strategie & Content-Planung (2 Posts + Stories / Woche)</div>
+        <div class="pm-item">Vollständige E-Mail-Sequenz (8 Mails, getextet & strukturiert)</div>
+        <div class="pm-item">Lead Magnet Setup — ManyChat-Automation, Opt-in-Seite, Funnel</div>
+        <div class="pm-item">Referral-Programm — Mechanic, Kommunikation, Code-Verwaltung</div>
+        <div class="pm-item">Follower-to-Follower Tool — laufende Zielgruppen-Identifikation & Interaktion</div>
+        <div class="pm-item">2 Live Q&A Sessions — Vorbereitung, Ankündigung, Nachbereitung</div>
+        <div class="pm-item">Story Takeovers, Q&A Switches, Creator-Briefings</div>
+        <div class="pm-item">Podcast-Briefings & Snippet-Aufbereitung für Instagram</div>
+        <div class="pm-item">Laufendes Monitoring & wöchentliche Abstimmung</div>
+      </div>
+      <div style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(246,239,231,0.12);font-size:11px;color:rgba(246,239,231,0.4);line-height:1.5">
+        Nach Kampagnenende (ab 14. September) kehren wir zurück auf den regulären Retainer: <strong style="color:rgba(246,239,231,0.6)">1.650 € / Monat</strong>
+      </div>
+    </div>
+
+    <div class="addon-box">
+      <div class="addon-label">Add-on · Frei zubuchbar</div>
+      <div class="addon-title">Paid Social — Meta Ads</div>
+      <div class="addon-sub">Optional als zusätzlicher Reichweiten-Booster. Nicht automatisch Teil der Kampagne. Läuft 1 Monat: gesamter August (01.08.–31.08.)</div>
+      <div class="addon-prices">
+        <div class="ap">
+          <div class="ap-lbl">Setup (einmalig)</div>
+          <div class="ap-price">1.500 €</div>
+          <div class="ap-desc">Kampagnenstruktur, Creatives, Targeting, Pixel-Setup</div>
+        </div>
+        <div class="ap">
+          <div class="ap-lbl">Monatliche Fee</div>
+          <div class="ap-price">1.500 €</div>
+          <div class="ap-desc">Laufende Optimierung, Reporting, A/B-Testing</div>
+        </div>
+        <div class="ap">
+          <div class="ap-lbl">Werbebudget (Meta)</div>
+          <div class="ap-price">5.000 €</div>
+          <div class="ap-desc">Direkt an Meta — gesamter August</div>
+        </div>
+      </div>
+      <div class="addon-items">
+        <div class="addon-item">5 Creatives: Nathalie-Video, UGC Testimonial, Erklärcontent, Vergleich, Aspiration/Selbstständigkeit</div>
+        <div class="addon-item">Retargeting auf bestehende Follower — warme Zielgruppe, niedrigere Kosten pro Lead</div>
+        <div class="addon-item">Lead Ads für E-Mail-Sammlung + Lookalike Audiences basierend auf bestehender Community</div>
+      </div>
+      <div style="margin-top:10px;padding:8px 12px;background:rgba(208,198,104,0.08);border-radius:6px;font-size:11px;color:rgba(57,13,28,0.7);line-height:1.5">
+        <strong>Add-on Gesamtkosten:</strong> 1.500 € Setup + 1.500 € Fee + 5.000 € Werbebudget = <strong>8.000 € gesamt</strong>
+      </div>
+      <div class="addon-note" style="margin-top:8px"><strong>Meta-Warnung:</strong> Mutter/Kind/Brust-Content wird manchmal als "sensitive" eingestuft. Creatives rechtzeitig einreichen — min. 5 Tage Puffer vor geplantem Start einkalkulieren.</div>
+    </div>
+
+    <div class="total-row">
+      <div>
+        <div class="tr-lbl">Kernpaket gesamt (01.07. – 10.09.)</div>
+        <div style="font-size:10px;color:rgba(246,239,231,0.3);margin-top:2px">Paid Social Add-on auf Anfrage zubuchbar</div>
+      </div>
+      <div class="tr-val">9.500 €</div>
+    </div>
+
+  </div>
+</div>
+
+<footer style="background:#390D1C;padding:16px 28px;text-align:center;font-size:11px;color:rgba(246,239,231,0.3);letter-spacing:.5px">
+  Breastkeeper Institut · Kampagnenplan Kohorte September 2026 · Vertraulich
+</footer>
+
+<script>
+const panels=document.querySelectorAll('.panel');
+const tabs=document.querySelectorAll('.tab');
+function sw(i){panels.forEach(p=>p.classList.remove('on'));tabs.forEach(t=>t.classList.remove('on'));panels[i].classList.add('on');tabs[i].classList.add('on');}
+function checkPw(){
+  const val=document.getElementById('pw-input').value;
+  if(val==='breastkeeper-september'){
+    document.getElementById('pw-screen').style.display='none';
+  } else {
+    const err=document.getElementById('pw-err');
+    err.textContent='Falsches Passwort. Bitte erneut versuchen.';
+    document.getElementById('pw-input').value='';
+    document.getElementById('pw-input').focus();
+    setTimeout(()=>err.textContent='',3000);
+  }
+}
+</script>
+</body>
+</html>
